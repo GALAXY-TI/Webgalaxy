@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GALAXY TECHNOLOGIES INDONESIA — Smarter Technology, Greater Future.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #04060b;
+      --bg-secondary: #080d18;
+      --bg-card: rgba(12, 19, 34, 0.78);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(0, 195, 255, 0.3);
+      --accent-blue: #00c3ff;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #3b82f6;
+      --accent-amber: #f59e0b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(0, 195, 255, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 88% 45%, rgba(59, 130, 246, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(0, 195, 255, 0.07) 0%, transparent 50%),
+        linear-gradient(rgba(0, 195, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 195, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(4, 6, 11, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-glow);
+    }
+
+    .nav-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .octagon-badge {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #00c3ff, #1d4ed8);
+      clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      color: #fff;
+      font-size: 1rem;
+      box-shadow: 0 0 20px rgba(0, 195, 255, 0.5);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text strong {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+    }
+
+    .logo-text span {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-blue);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.4rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00c3ff 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(0, 195, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(0, 195, 255, 0.6);
+    }
+
+    .btn-outline {
+      background: rgba(0, 195, 255, 0.04);
+      color: var(--accent-blue);
+      border: 1px solid rgba(0, 195, 255, 0.45);
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 195, 255, 0.14);
+    }
+
+    /* Layout & Typography */
+    section {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      background: rgba(0, 195, 255, 0.09);
+      border: 1px solid rgba(0, 195, 255, 0.3);
+      margin-bottom: 1rem;
+    }
+
+    .tag-future {
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .section-head {
+      max-width: 780px;
+      margin-bottom: 3rem;
+    }
+
+    .section-head.center {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* 1. Hero Section */
+    .hero {
+      padding-top: 9rem;
+      padding-bottom: 5.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(to right, #ffffff 30%, #00c3ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-tagline {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      color: var(--accent-cyan);
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.08em;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .philosophy-quote {
+      border-left: 3px solid var(--accent-blue);
+      padding-left: 1rem;
+      font-style: italic;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .pillars-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .pillar-chip {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: #cbd5e1;
+    }
+
+    /* Ecosystem Orbital Diagram */
+    .orbital-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 390px;
+    }
+
+    .orbit-outer {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 195, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: spinSlow 40s linear infinite;
+    }
+
+    .orbit-inner {
+      width: 245px;
+      height: 245px;
+      border-radius: 50%;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .core-node {
+      width: 175px;
+      height: 175px;
+      background: linear-gradient(145deg, rgba(10, 17, 32, 0.98), rgba(0, 195, 255, 0.2));
+      border: 2px solid var(--accent-blue);
+      clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      box-shadow: 0 0 45px rgba(0, 195, 255, 0.28);
+      animation: counterSpinSlow 40s linear infinite;
+    }
+
+    .core-node strong {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .core-node span {
+      font-size: 0.65rem;
+      color: var(--accent-cyan);
+      letter-spacing: 0.14em;
+      margin-top: 0.35rem;
+    }
+
+    .sat-node {
+      position: absolute;
+      background: #091122;
+      border: 1px solid var(--accent-blue);
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      box-shadow: 0 0 15px rgba(0, 195, 255, 0.25);
+      animation: counterSpinSlow 40s linear infinite;
+      white-space: nowrap;
+    }
+
+    .sat-1 { top: -14px; left: 50%; transform: translateX(-50%); }
+    .sat-2 { right: -28px; top: 32%; }
+    .sat-3 { right: -10px; bottom: 16%; }
+    .sat-4 { left: -16px; bottom: 16%; }
+    .sat-5 { left: -24px; top: 32%; }
+
+    @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+    @keyframes counterSpinSlow { 100% { transform: rotate(-360deg); } }
+
+    /* 2. Vision & Mission */
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2rem;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .vision-highlight {
+      border-color: rgba(0, 195, 255, 0.35);
+      background: linear-gradient(155deg, rgba(12, 22, 42, 0.9), rgba(0, 195, 255, 0.08));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .vision-highlight p.vision-text {
+      font-size: 1.15rem;
+      color: #fff;
+      font-weight: 500;
+      line-height: 1.65;
+      margin: 1.25rem 0;
+    }
+
+    .mission-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .mission-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      padding: 0.55rem 0.75rem;
+      background: rgba(5, 8, 16, 0.55);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .mission-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      padding-top: 0.15rem;
+    }
+
+    /* 3. Ecosystem Interactive Division Tabs */
+    .eco-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+    }
+
+    .eco-tab-btn {
+      background: rgba(12, 19, 34, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.75rem 1.2rem;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .eco-tab-btn:hover {
+      border-color: rgba(0, 195, 255, 0.45);
+      color: #fff;
+    }
+
+    .eco-tab-btn.active {
+      background: linear-gradient(135deg, rgba(0, 195, 255, 0.22), rgba(37, 99, 235, 0.25));
+      border-color: var(--accent-blue);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(0, 195, 255, 0.2);
+    }
+
+    .eco-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 2.5rem;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .eco-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eco-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .eco-brand {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .eco-logo-slot {
+      width: 130px;
+      height: 130px;
+      border-radius: 16px;
+      background: #050811;
+      border: 1px solid var(--accent-blue);
+      box-shadow: 0 0 24px rgba(0, 195, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--accent-blue);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .eco-logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .principle-banner {
+      background: rgba(0, 195, 255, 0.08);
+      border: 1px solid rgba(0, 195, 255, 0.35);
+      color: var(--accent-cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .spec-item {
+      background: rgba(5, 8, 16, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.9rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .spec-item::before {
+      content: "▸";
+      color: var(--accent-blue);
+      font-weight: bold;
+    }
+
+    .sub-division-box {
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+
+    /* 4. Security Architecture (GISA) */
+    .gisa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gisa-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .gisa-step {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      color: var(--accent-blue);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .gisa-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+      color: #fff;
+    }
+
+    .gisa-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .sub-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .sub-tags span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      background: rgba(0, 195, 255, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 195, 255, 0.25);
+    }
+
+    /* 5. OHCF Hardware Control */
+    .ohcf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .ohcf-card {
+      background: rgba(10, 16, 30, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.35rem;
+      transition: border-color 0.25s;
+    }
+
+    .ohcf-card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .ohcf-card h4 {
+      font-size: 0.92rem;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .ohcf-card span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* 6. Future Innovation Lab (GCT & GSG) */
+    .lab-container {
+      background: linear-gradient(145deg, rgba(13, 20, 36, 0.92), rgba(245, 158, 11, 0.05));
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .terminal-demo {
+      background: #03050a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      background: #0d1322;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-body {
+      padding: 1.35rem;
+      font-size: 0.83rem;
+    }
+
+    .prompt-box {
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid var(--accent-amber);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      color: #fef3c7;
+    }
+
+    .code-output {
+      color: #38bdf8;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    /* 7. R&D Table */
+    .rd-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      text-align: left;
+    }
+
+    th, td {
+      padding: 1.1rem 1.4rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: rgba(0, 195, 255, 0.08);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      color: var(--accent-blue);
+      letter-spacing: 0.06em;
+    }
+
+    td:first-child {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    td:last-child {
+      color: var(--text-muted);
+    }
+
+    /* 8. Business & Partnership */
+    .partner-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .partner-cards {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .partner-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #f1f5f9;
+    }
+
+    .partner-item span {
+      color: var(--accent-blue);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(4, 6, 11, 0.85);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    /* Footer */
+    footer {
+      background: #020307;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    footer strong {
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .vm-grid, .lab-container, .partner-layout {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .orbital-box {
+        min-height: 330px;
+      }
+      .orbit-outer {
+        width: 280px;
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <img src="logo-g.jpg" alt="Logo Galaxy Technologies Indonesia" style="width: 42px; height: 42px; object-fit: cover; border-radius: 50%; display: block; filter: drop-shadow(-3px 0 6px rgba(0, 198, 255, 0.45)) drop-shadow(3px 0 6px rgba(255, 65, 108, 0.45));">
+        <div class="logo-text">
+          <strong>GALAXY TECHNOLOGIES</strong>
+          <span>INDONESIA</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#visi-misi">Visi & Misi</a></li>
+        <li><a href="#ekosistem">Ekosistem</a></li>
+        <li><a href="#keamanan">Keamanan GISA</a></li>
+        <li><a href="#hardware">OHCF Hardware</a></li>
+        <li><a href="#inovasi">Inovasi GCT/GSG</a></li>
+        <li><a href="#riset">R&D</a></li>
+      </ul>
+      <a href="#partnership" class="btn btn-primary">Kemitraan & Bisnis</a>
+    </div>
+  </header>
+
+  <!-- 1. Hero & Corporate Profile -->
+  <section class="hero">
+    <div>
+      <span class="tag-pill">TECHNOLOGY • OS • AI • DIGITAL ECOSYSTEM</span>
+      <h1>GALAXY TECHNOLOGIES INDONESIA</h1>
+      <div class="hero-tagline">"Smarter Technology, Greater Future."</div>
+      <p>
+        <strong>GALAXY TECHNOLOGIES INDONESIA</strong> merupakan perusahaan teknologi yang berfokus pada penelitian, pengembangan, inovasi, dan pembangunan ekosistem teknologi digital terpadu dengan arsitektur dan produk mandiri.
+      </p>
+      <p>
+        Melalui pengembangan sistem operasi independen, perangkat lunak, kecerdasan buatan, komunikasi digital, keamanan teknologi, serta integrasi perangkat keras, kami berkomitmen menciptakan solusi teknologi yang mandiri dan berorientasi pada kebutuhan masa depan.
+      </p>
+      <div class="philosophy-quote">
+        "Kami percaya bahwa teknologi bukan sekadar alat untuk mempermudah kehidupan, melainkan fondasi untuk membangun masa depan yang lebih cerdas, terhubung, dan berkelanjutan."
+      </div>
+      <div class="hero-actions">
+        <a href="#ekosistem" class="btn btn-primary">Jelajahi Ekosistem GALAXY</a>
+        <a href="#partnership" class="btn btn-outline">Peluang Kerja Sama</a>
+      </div>
+      <div class="pillars-strip">
+        <span class="pillar-chip">Operating Systems</span>
+        <span class="pillar-chip">Digital Ecosystem</span>
+        <span class="pillar-chip">Artificial Intelligence</span>
+        <span class="pillar-chip">Software Engineering</span>
+        <span class="pillar-chip">Hardware Engineering</span>
+      </div>
+    </div>
+
+    <!-- Unified Ecosystem Orbital Diagram -->
+    <div class="orbital-box">
+      <div class="orbit-outer">
+        <span class="sat-node sat-1">OKTA OS</span>
+        <span class="sat-node sat-2">GALAXY ID</span>
+        <span class="sat-node sat-3">O-CHAT</span>
+        <span class="sat-node sat-4">GALAXY STORE</span>
+        <span class="sat-node sat-5">OKTA AI</span>
+        <div class="orbit-inner">
+          <div class="core-node">
+            <strong>GALAXY CORE</strong>
+            <span>UNIFIED ECOSYSTEM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Visi & Misi -->
+  <section id="visi-misi">
+    <div class="section-head">
+      <span class="tag-pill">CORPORATE DIRECTION</span>
+      <h2>Visi & Misi Perusahaan</h2>
+      <p>Arah pengembangan jangka panjang untuk mewujudkan kemandirian teknologi dan ekosistem digital terintegrasi dari Indonesia.</p>
+    </div>
+
+    <div class="vm-grid">
+      <div class="panel-card vision-highlight">
+        <div>
+          <span class="tag-pill">VISI KAMI</span>
+          <h3>Kemandirian & Daya Saing Global</h3>
+          <p class="vision-text">
+            "Menjadi perusahaan teknologi Indonesia yang mampu mengembangkan ekosistem teknologi mandiri, inovatif, terintegrasi, dan memiliki daya saing di tingkat global."
+          </p>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--accent-cyan); font-family: 'Orbitron', sans-serif;">
+          INDEPENDENT • INTEGRATED • FUTURE-ORIENTED
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <span class="tag-pill">MISI KAMI</span>
+        <ul class="mission-list">
+          <li><span class="mission-num">01</span><span>Mengembangkan sistem operasi dan platform teknologi independen.</span></li>
+          <li><span class="mission-num">02</span><span>Membangun ekosistem digital yang saling terintegrasi.</span></li>
+          <li><span class="mission-num">03</span><span>Mengembangkan kecerdasan buatan untuk kebutuhan manusia dan industri.</span></li>
+          <li><span class="mission-num">04</span><span>Menciptakan teknologi komunikasi dan identitas digital yang aman.</span></li>
+          <li><span class="mission-num">05</span><span>Mengembangkan solusi perangkat lunak dan perangkat keras.</span></li>
+          <li><span class="mission-num">06</span><span>Mendorong inovasi dan kemandirian teknologi Indonesia.</span></li>
+          <li><span class="mission-num">07</span><span>Membuka peluang kerja sama teknologi dengan perusahaan, industri, dan mitra global.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GALAXY TECHNOLOGIES ECOSYSTEM -->
+  <section id="ekosistem">
+    <div class="section-head">
+      <span class="tag-pill">UNIFIED DIGITAL ARCHITECTURE</span>
+      <h2>GALAXY TECHNOLOGIES ECOSYSTEM</h2>
+      <p>Seluruh produk, identitas, distribusi aplikasi, dan kecerdasan buatan dikembangkan sebagai satu ekosistem besar yang saling terhubung.</p>
+    </div>
+
+    <!-- Interactive Division Tabs -->
+    <div class="eco-tabs">
+      <button class="eco-tab-btn active" onclick="openDivision(event, 'div-os')">A. Operating System (OKTA OS)</button>
+      <button class="eco-tab-btn" onclick="openDivision(event, 'div-id')">B. Digital Identity (GALAXY ID)</button>
+      <button class="eco-tab-btn" onclick="openDivision(event, 'div-chat')">C. Communication (O-CHAT)</button>
+      <button class="eco-tab-btn" onclick="openDivision(event, 'div-store')">D. Distribution (GALAXY STORE)</button>
+      <button class="eco-tab-btn" onclick="openDivision(event, 'div-ai')">E. Artificial Intelligence (OKTA AI)</button>
+    </div>
+
+    <!-- A. OKTA OS -->
+    <div id="div-os" class="eco-panel active">
+      <div class="eco-header">
+        <div class="eco-brand">
+          <div class="eco-logo-slot">
+                        <img src="logo-okta.png" alt="Logo OKTA OS">
+          </div>
+          </div>
+          <div>
+            <span class="tag-pill" style="margin-bottom:0.35rem;">OPERATING SYSTEM DIVISION</span>
+            <h3>OKTA OS</h3>
+            <p style="color: var(--accent-cyan); font-size: 0.88rem; font-family: 'Orbitron', sans-serif;">"Smarter OS · Greater Future."</p>
+          </div>
+        </div>
+        <div class="principle-banner">INDEPENDENT KERNEL & SYSTEM ARCHITECTURE</div>
+      </div>
+
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+        Sistem operasi yang dikembangkan secara independen oleh <strong>GALAXY TECHNOLOGIES INDONESIA</strong> sebagai fondasi utama ekosistem komputasi perusahaan.
+      </p>
+
+      <h4 style="font-size: 0.9rem; color: #fff; margin-bottom: 1rem;">Fokus Pengembangan Inti:</h4>
+      <div class="spec-grid">
+        <div class="spec-item">Kernel Development</div>
+        <div class="spec-item">Memory Management</div>
+        <div class="spec-item">Virtual Memory Management</div>
+        <div class="spec-item">Hardware Interrupt Management</div>
+        <div class="spec-item">Application Framework</div>
+        <div class="spec-item">Built-in Applications</div>
+        <div class="spec-item">System Security</div>
+        <div class="spec-item">Hardware Compatibility</div>
+        <div class="spec-item">Device Management</div>
+      </div>
+
+      <div class="sub-division-box">
+        <h4 style="font-size: 0.9rem; color: var(--accent-blue); margin-bottom: 1rem;">Target Implementasi Jangka Panjang:</h4>
+        <div class="spec-grid">
+          <div class="spec-item">Komputer Desktop</div>
+          <div class="spec-item">Komputer Industri</div>
+          <div class="spec-item">Perangkat Khusus (Dedicated Devices)</div>
+          <div class="spec-item">Sistem Embedded</div>
+          <div class="spec-item">Integrasi Perangkat Keras Industri</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. GALAXY ID & DEVICE REGISTRY -->
+    <div id="div-id" class="eco-panel">
+      <div class="eco-header">
+        <div class="eco-brand">
+          <div class="eco-logo-slot">
+            <!-- Ganti dengan <img src="logo-galaxy-id.png" alt="GALAXY ID"> jika file gambar sudah ada -->
+            ID
+          </div>
+          <div>
+            <span class="tag-pill" style="margin-bottom:0.35rem;">DIGITAL IDENTITY DIVISION</span>
+            <h3>GALAXY ID</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Satu identitas digital terpadu untuk seluruh perangkat dan layanan GALAXY.</p>
+          </div>
+        </div>
+        <div class="principle-banner">ONE GALAXY ID — MULTIPLE PRODUCTS — ONE DIGITAL IDENTITY</div>
+      </div>
+
+      <h4 style="font-size: 0.9rem; color: #fff; margin-bottom: 1rem;">Fungsi Utama GALAXY ID:</h4>
+      <div class="spec-grid">
+        <div class="spec-item">Identitas Pengguna Terpadu</div>
+        <div class="spec-item">Autentikasi Akun Lintas Layanan</div>
+        <div class="spec-item">Integrasi Antarproduk Ekosistem</div>
+        <div class="spec-item">Registrasi Perangkat</div>
+        <div class="spec-item">Manajemen Kepemilikan Perangkat</div>
+        <div class="spec-item">Pengelolaan Keamanan Akun</div>
+      </div>
+
+      <div class="sub-division-box">
+        <h3 style="font-size: 1.15rem; margin-bottom: 0.4rem;">GALAXY DEVICE REGISTRY</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Sistem pencatatan, identifikasi, dan perlindungan perangkat dalam ekosistem GALAXY.</p>
+        <div class="spec-grid">
+          <div class="spec-item">Device Registration</div>
+          <div class="spec-item">Device Identification</div>
+          <div class="spec-item">Ownership Management</div>
+          <div class="spec-item">Device Security</div>
+          <div class="spec-item">Device Status Monitoring</div>
+          <div class="spec-item">Lost Device Protection</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C. O-CHAT -->
+    <div id="div-chat" class="eco-panel">
+      <div class="eco-header">
+        <div class="eco-brand">
+          <div class="eco-logo-slot">
+            <img src="logo-ochat.png" alt="Logo O-CHAT">
+          </div>
+          <div>
+            <span class="tag-pill" style="margin-bottom:0.35rem;">COMMUNICATION DIVISION</span>
+            <h3>O-CHAT</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Platform komunikasi digital resmi GALAXY TECHNOLOGIES yang terhubung langsung dengan GALAXY ID.</p>
+          </div>
+        </div>
+        <div class="principle-banner">ONE GALAXY ID = ONE O-CHAT ID</div>
+      </div>
+
+      <h4 style="font-size: 0.9rem; color: #fff; margin-bottom: 1rem;">Fitur Ekosistem Komunikasi yang Direncanakan:</h4>
+      <div class="spec-grid">
+        <div class="spec-item">Instant Messaging</div>
+        <div class="spec-item">Contact Management</div>
+        <div class="spec-item">User Profile Terintegrasi</div>
+        <div class="spec-item">O-CHAT CODE</div>
+        <div class="spec-item">QR / Barcode Contact</div>
+        <div class="spec-item">O-CHAT LIVE FEED</div>
+        <div class="spec-item">O-MOMENTS</div>
+        <div class="spec-item">Smart Notifications</div>
+        <div class="spec-item">Privacy Management</div>
+      </div>
+    </div>
+
+    <!-- D. GALAXY STORE -->
+    <div id="div-store" class="eco-panel">
+      <div class="eco-header">
+        <div class="eco-brand">
+          <div class="eco-logo-slot">
+            <img src="logo-galaxy-store.jpg" alt="Logo GALAXY STORE">
+          </div>
+          <div>
+            <span class="tag-pill" style="margin-bottom:0.35rem;">DIGITAL DISTRIBUTION DIVISION</span>
+            <h3>GALAXY STORE</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Platform distribusi aplikasi dan perangkat lunak resmi dalam ekosistem GALAXY & OKTA OS.</p>
+          </div>
+        </div>
+        <div class="principle-banner">OFFICIAL APP & SOFTWARE HUB</div>
+      </div>
+
+      <h4 style="font-size: 0.9rem; color: #fff; margin-bottom: 1rem;">Pilar Pengembangan Distribusi:</h4>
+      <div class="spec-grid">
+        <div class="spec-item">Application Distribution</div>
+        <div class="spec-item">Developer Platform</div>
+        <div class="spec-item">Application Management</div>
+        <div class="spec-item">Software Updates Terpusat</div>
+        <div class="spec-item">Application Verification</div>
+        <div class="spec-item">Digital Product Management</div>
+        <div class="spec-item">Developer Ecosystem</div>
+      </div>
+    </div>
+
+    <!-- E. OKTA AI -->
+    <div id="div-ai" class="eco-panel">
+      <div class="eco-header">
+        <div class="eco-brand">
+          <div class="eco-logo-slot">
+            <!-- Ganti dengan <img src="logo-okta-ai.png" alt="OKTA AI"> jika file gambar sudah ada -->
+            AI
+          </div>
+          <div>
+            <span class="tag-pill" style="margin-bottom:0.35rem;">ARTIFICIAL INTELLIGENCE DIVISION</span>
+            <h3>OKTA AI</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Teknologi kecerdasan buatan yang terintegrasi secara mendalam di seluruh produk dan sistem GALAXY.</p>
+          </div>
+        </div>
+        <div class="principle-banner">SYSTEM-LEVEL INTELLIGENCE</div>
+      </div>
+
+      <h4 style="font-size: 0.9rem; color: #fff; margin-bottom: 1rem;">Arah Pengembangan OKTA AI:</h4>
+      <div class="spec-grid">
+        <div class="spec-item">Intelligent Digital Assistant</div>
+        <div class="spec-item">Natural Language Processing</div>
+        <div class="spec-item">Cross-Product AI Integration</div>
+        <div class="spec-item">Smart Automation</div>
+        <div class="spec-item">Intelligent System Management</div>
+        <div class="spec-item">AI-Based Productivity</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GALAXY SECURITY TECHNOLOGY (GISA) -->
+  <section id="keamanan">
+    <div class="section-head">
+      <span class="tag-pill">GALAXY SECURITY TECHNOLOGY</span>
+      <h2>GISA — Galaxy Integrated Security Architecture</h2>
+      <p>Payung arsitektur keamanan berlapis untuk melindungi integritas kernel, perangkat lunak, identitas digital, dan perangkat dalam ekosistem GALAXY.</p>
+    </div>
+
+    <div class="gisa-grid">
+      <div class="gisa-card">
+        <div class="gisa-step">LAYER 01</div>
+        <h3>GALAXY ROOT SIGNING AUTHORITY</h3>
+        <p>Fondasi otoritas penandatanganan digital kriptografis untuk memvalidasi keaslian perangkat lunak, pembaruan sistem, dan komponen resmi.</p>
+      </div>
+
+      <div class="gisa-card">
+        <div class="gisa-step">LAYER 02</div>
+        <h3>OKTA TRUSTED FILE REGISTRY</h3>
+        <p>Sistem pencatatan dan verifikasi integritas file terpercaya guna mencegah eksekusi berkas yang dimodifikasi secara tidak sah.</p>
+      </div>
+
+      <div class="gisa-card">
+        <div class="gisa-step">LAYER 03</div>
+        <h3>SECURE BOOT</h3>
+        <p>Mekanisme verifikasi berantai sejak tahap awal penyalaan perangkat untuk memastikan proses boot hanya memuat komponen yang tervalidasi.</p>
+      </div>
+
+      <div class="gisa-card">
+        <div class="gisa-step">LAYER 04</div>
+        <h3>GISE — Galaxy Integrated Security Engine</h3>
+        <p>Kerangka pengembangan mesin keamanan sistem terpadu untuk deteksi, proteksi, dan manajemen kebijakan keamanan.</p>
+        <div class="sub-tags">
+          <span>G-KIAS</span>
+          <span>GTSP</span>
+          <span>GRSA</span>
+        </div>
+      </div>
+
+      <div class="gisa-card">
+        <div class="gisa-step">LAYER 05</div>
+        <h3>GKPA — Galaxy Kernel Protection Architecture</h3>
+        <p>Arsitektur perlindungan inti kernel serta mekanisme perlindungan lisensi dan integritas struktur sistem operasi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GALAXY HARDWARE & ENGINEERING (OHCF) -->
+  <section id="hardware">
+    <div class="section-head">
+      <span class="tag-pill">GALAXY HARDWARE & ENGINEERING</span>
+      <h2>OHCF — OKTA Hardware Control Framework</h2>
+      <p>Kerangka integrasi langsung antara OKTA OS dan perangkat keras profesional, sistem daya, serta instrumen industri dan laboratorium.</p>
+    </div>
+
+    <div class="ohcf-grid">
+      <div class="ohcf-card">
+        <h4>Audio Amplifier Control</h4>
+        <span>Pengendalian presisi modul penguat daya audio profesional.</span>
+      </div>
+      <div class="ohcf-card">
+        <h4>Digital Signal Processor (DSP)</h4>
+        <span>Pemrosesan dan kalibrasi sinyal digital secara real-time.</span>
+      </div>
+      <div class="ohcf-card">
+        <h4>Audio Analyzer</h4>
+        <span>Akuisisi dan analisis spektrum frekuensi serta performa akustik.</span>
+      </div>
+      <div class="ohcf-card">
+        <h4>Power Supply Monitoring</h4>
+        <span>Pemantauan tegangan, arus, dan stabilitas catu daya sistem.</span>
+      </div>
+      <div class="ohcf-card">
+        <h4>Battery Management System (BMS)</h4>
+        <span>Manajemen sel baterai, proteksi, dan efisiensi siklus daya.</span>
+      </div>
+      <div class="ohcf-card">
+        <h4>Industrial Equipment Integration</h4>
+        <span>Antarmuka komunikasi dengan mesin dan otomasi lini industri.</span>
+      </div>
+      <div class="ohcf-card">
+        <h4>Laboratory Equipment Control</h4>
+        <span>Kendali instrumen pengukuran dan pengujian laboratorium.</span>
+      </div>
+      <div class="ohcf-card">
+        <h4>Energy Monitoring</h4>
+        <span>Pencatatan dan optimalisasi konsumsi energi terapan.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. GALAXY SOFTWARE INNOVATION (GCT & GSG) -->
+  <section id="inovasi">
+    <div class="lab-container">
+      <div>
+        <span class="tag-pill tag-future">FUTURE INNOVATION VISION • R&D</span>
+        <h2>GALAXY CODE TRANSLATOR (GCT) & SOFTWARE GENERATOR (GSG)</h2>
+        <p style="color: var(--text-muted); margin: 1rem 0;">
+          Proyek inovasi masa depan untuk menjembatani pemrograman tingkat tinggi dengan Bahasa Indonesia, didukung oleh <strong>Universal Code Engine (GUCE)</strong>.
+        </p>
+        <div class="spec-grid" style="margin-top: 1.25rem;">
+          <div class="spec-item">Programming Language Translation</div>
+          <div class="spec-item">Indonesian Programming Language</div>
+          <div class="spec-item">Universal Code Engine (GUCE)</div>
+          <div class="spec-item">Galaxy Software Generator (GSG)</div>
+        </div>
+        <p style="font-size: 0.82rem; color: var(--accent-amber); margin-top: 1.25rem;">
+          *Catatan: GCT, GUCE, dan GSG merupakan bagian dari peta jalan riset dan inovasi jangka panjang Galaxy Technologies Indonesia.
+        </p>
+      </div>
+
+      <div class="terminal-demo">
+        <div class="terminal-bar">
+          <span class="mono">GSG // Concept Preview</span>
+          <span style="color: var(--accent-amber);">R&D PROTOTYPE CONCEPT</span>
+        </div>
+        <div class="terminal-body mono">
+          <div style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 0.35rem;">INPUT INSTRUKSI (BAHASA INDONESIA):</div>
+          <div class="prompt-box">
+            "Buatkan aplikasi kalkulator dengan tampilan modern."
+          </div>
+          <div style="color: var(--text-muted); font-size: 0.75rem; margin-bottom: 0.35rem;">TRANSLASI UNIVERSAL CODE ENGINE (GUCE):</div>
+          <div class="code-output">[GUCE] Menganalisis intensi...
+[GSG] Membangun struktur UI modern...
+[GSG] Mengikat modul operasi aritmatika...
+[OKTA-APP] Paket aplikasi siap dikompilasi.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Research & Development -->
+  <section id="riset">
+    <div class="section-head">
+      <span class="tag-pill">RESEARCH & DEVELOPMENT DIVISION</span>
+      <h2>Fokus Penelitian & Pengembangan</h2>
+      <p>Tujuh pilar riset strategis yang menopang pengembangan seluruh teknologi internal GALAXY TECHNOLOGIES INDONESIA.</p>
+    </div>
+
+    <div class="rd-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Bidang Penelitian</th>
+            <th>Fokus Pengembangan Utama</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Operating System Research</td>
+            <td>Pengembangan arsitektur kernel mandiri, manajemen memori, dan ekosistem OKTA OS</td>
+          </tr>
+          <tr>
+            <td>Artificial Intelligence</td>
+            <td>Pengembangan asisten cerdas, pemrosesan bahasa alami, dan integrasi OKTA AI</td>
+          </tr>
+          <tr>
+            <td>Cybersecurity</td>
+            <td>Pengembangan arsitektur keamanan berlapis GISA, Secure Boot, dan perlindungan kernel GKPA</td>
+          </tr>
+          <tr>
+            <td>Software Engineering</td>
+            <td>Pengembangan aplikasi inti ekosistem, O-CHAT, dan platform distribusi GALAXY STORE</td>
+          </tr>
+          <tr>
+            <td>Hardware Engineering</td>
+            <td>Integrasi perangkat keras profesional dan industri melalui framework OHCF</td>
+          </tr>
+          <tr>
+            <td>Digital Infrastructure</td>
+            <td>Infrastruktur identitas terpadu GALAXY ID dan registrasi perangkat global</td>
+          </tr>
+          <tr>
+            <td>Programming Innovation</td>
+            <td>Riset penerjemah bahasa pemrograman GCT, Universal Code Engine (GUCE), dan GSG</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8. Business & Partnership -->
+  <section id="partnership" style="border-bottom: none;">
+    <div class="section-head">
+      <span class="tag-pill">STRATEGIC COLLABORATION</span>
+      <h2>Business & Technology Partnership</h2>
+      <p>GALAXY TECHNOLOGIES INDONESIA membuka peluang kolaborasi teknologi, lisensi sistem operasi, serta integrasi solusi industri bersama mitra strategis.</p>
+    </div>
+
+    <div class="partner-layout">
+      <div class="partner-cards">
+        <div class="partner-item">OEM Technology Partnership <span>01</span></div>
+        <div class="partner-item">Operating System Licensing (OKTA OS) <span>02</span></div>
+        <div class="partner-item">Enterprise Technology Solutions <span>03</span></div>
+        <div class="partner-item">Industrial Technology Integration (OHCF) <span>04</span></div>
+        <div class="partner-item">Software Development Partnership <span>05</span></div>
+        <div class="partner-item">Hardware Integration <span>06</span></div>
+        <div class="partner-item">Technology Research Collaboration <span>07</span></div>
+      </div>
+
+      <div class="contact-form">
+        <h3 style="font-size: 1.15rem; margin-bottom: 0.4rem;">Ajukan Diskusi Kemitraan</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+          Sampaikan bidang kerja sama atau kebutuhan teknologi instansi/perusahaan Anda.
+        </p>
+
+        <div class="form-group">
+          <label for="partnerNama">Nama / Perusahaan / Instansi</label>
+          <input type="text" id="partnerNama" placeholder="Contoh: PT Teknologi Nusantara" />
+        </div>
+
+        <div class="form-group">
+          <label for="partnerBidang">Bidang Kerja Sama</label>
+          <select id="partnerBidang">
+            <option value="OEM Technology Partnership">OEM Technology Partnership</option>
+            <option value="Operating System Licensing">Operating System Licensing (OKTA OS)</option>
+            <option value="Enterprise Technology Solutions">Enterprise Technology Solutions</option>
+            <option value="Industrial Technology Integration">Industrial Technology Integration (OHCF)</option>
+            <option value="Software Development Partnership">Software Development Partnership</option>
+            <option value="Hardware Integration">Hardware Integration</option>
+            <option value="Technology Research Collaboration">Technology Research Collaboration</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="partnerDetail">Ringkasan Kebutuhan / Proposal</label>
+          <textarea id="partnerDetail" rows="3" placeholder="Jelaskan rencana kolaborasi, spesifikasi perangkat, atau topik riset..."></textarea>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%;" onclick="kirimPartnership()">
+          Hubungi Tim GALAXY TECHNOLOGIES
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>GALAXY TECHNOLOGIES INDONESIA</strong></p>
+    <p style="color: var(--accent-cyan); font-family: 'Orbitron', sans-serif; font-size: 0.78rem; margin-top: 0.35rem;">
+      "Smarter Technology, Greater Future."
+    </p>
+    <p style="margin-top: 0.75rem;">
+      OKTA OS • GALAXY ID • O-CHAT • GALAXY STORE • OKTA AI • GISA • OHCF
+    </p>
+    <p style="margin-top: 1.25rem; font-size: 0.78rem;">
+      &copy; 2026 GALAXY TECHNOLOGIES INDONESIA. All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    // Ganti dengan nomor WhatsApp resmi Galaxy Technologies Indonesia (awalan 62)
+    const NOMOR_WHATSAPP = "6289666408797";
+
+    function openDivision(evt, divId) {
+      const panels = document.getElementsByClassName("eco-panel");
+      for (let i = 0; i < panels.length; i++) {
+        panels[i].classList.remove("active");
+      }
+      const tabs = document.getElementsByClassName("eco-tab-btn");
+      for (let i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove("active");
+      }
+      document.getElementById(divId).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    function kirimPartnership() {
+      const nama = document.getElementById("partnerNama").value.trim() || "Calon Mitra";
+      const bidang = document.getElementById("partnerBidang").value;
+      const detail = document.getElementById("partnerDetail").value.trim() || "-";
+
+      const pesan =
+        `Halo *GALAXY TECHNOLOGIES INDONESIA*,%0A%0A` +
+        `Kami ingin mengajukan diskusi kerja sama teknologi:%0A` +
+        `• *Nama / Instansi:* ${encodeURIComponent(nama)}%0A` +
+        `• *Bidang Kemitraan:* ${encodeURIComponent(bidang)}%0A` +
+        `• *Ringkasan Kebutuhan:* ${encodeURIComponent(detail)}%0A%0A` +
+        `Mohon informasi jadwal diskusi lebih lanjut. Terima kasih.`;
+
+      window.open(`https://wa.me/${NOMOR_WHATSAPP}?text=${pesan}`, "_blank");
+    }
+  </script>
+</body>
+</html>
